@@ -1,0 +1,24 @@
+PROJETO PWA - SISTEMA INTERNO MEDSERVICE
+
+ESTRUTURA
+- index.html: tela inicial de instalação. Quando aberto em modo instalado (standalone), redireciona automaticamente para home.html.
+- home.html: menu principal com três botões.
+- avisos.html: tela preparada para incorporar o Apps Script por iframe.
+- cadastro.html: tela preparada para incorporar o Apps Script por iframe.
+- dashboard.html: tela preparada para incorporar o Apps Script por iframe.
+- manifest.json e service-worker.js: configuração PWA.
+
+CONFIGURAR OS IFRAMES
+Em cada arquivo (avisos.html, cadastro.html e dashboard.html), procure:
+const APPS_SCRIPT_URL = '';
+Cole entre as aspas a URL completa da implantação correspondente.
+
+PUBLICAR
+1. Envie todos os arquivos e a pasta icons para a raiz do repositório GitHub.
+2. Ative GitHub Pages em Settings > Pages > Deploy from a branch > main > /(root).
+3. Acesse a URL publicada. A primeira visita abre index.html para instalação.
+4. Depois de instalar e abrir pelo ícone do aplicativo, index.html detecta o modo standalone e redireciona para home.html.
+
+OBSERVAÇÃO
+Em alguns navegadores, a instalação é feita pelo menu do navegador e o evento de instalação pode não aparecer. Nesse caso, use “Instalar aplicativo” ou “Adicionar à tela inicial”.
+O modo instalado é detectado pelo display-mode: standalone (e pelo indicador da Apple).

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="./manifest.json">
+<title>Central de Acesso | Sistema Interno</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#f1f5f9;color:#0f172a}
+.header{height:65px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;box-shadow:0 2px 10px #0002}
+.logo{font-size:19px;font-weight:800;letter-spacing:.5px}.logo span{color:#60a5fa}.header-info{font-size:12px;color:#cbd5e1}
+.container{max-width:1000px;margin:auto;padding:35px 22px}.welcome{margin-bottom:28px}.welcome h1{font-size:25px;margin:0 0 8px}.welcome p{color:#64748b;font-size:14px;margin:0}
+.section-title{font-size:13px;font-weight:800;color:#64748b;letter-spacing:.7px;margin-bottom:13px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.item{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:22px;min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:#0f172a;transition:.2s;box-shadow:0 2px 5px #0f172a0a}
+.item:hover{border-color:#3b82f6;transform:translateY(-2px);box-shadow:0 5px 15px #0f172a14}
+.item strong{font-size:15px}.desc{font-size:12px;color:#64748b;margin-top:7px}.arrow{color:#2563eb;font-size:25px;font-weight:bold}
+.footer{text-align:center;padding:25px 15px;color:#94a3b8;font-size:11px}
+@media(max-width:600px){.header{padding:0 16px}.container{padding:25px 16px}.welcome h1{font-size:22px}.grid{grid-template-columns:1fr}.item{min-height:82px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="logo">SISTEMA <span>INTERNO</span></div><div class="header-info">Sistema de Gestão Administrativa</div></header>
+<main class="container">
+<section class="welcome"><h1>Central de Acesso</h1><p>Selecione uma opção para continuar.</p></section>
+<div class="section-title">Módulos</div>
+<nav class="grid">
+<a class="item" href="./avisos.html"><div><strong>Avisos de Diálise</strong><div class="desc">Admissões, sessões extras e remanejamentos</div></div><span class="arrow">›</span></a>
+<a class="item" href="./cadastro.html"><div><strong>Cadastro de Admissão</strong><div class="desc">Registrar novas admissões</div></div><span class="arrow">›</span></a>
+<a class="item" href="./dashboard.html"><div><strong>Dashboard</strong><div class="desc">Consultar solicitações e registros</div></div><span class="arrow">›</span></a>
+</nav>
+</main>
+<footer class="footer">SAMD · Sistema Interno</footer>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.error));}
+</script>
+</body></html>
