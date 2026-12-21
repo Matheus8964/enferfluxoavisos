@@ -16,13 +16,10 @@
 </head>
 <body>
 <header class="header"><button class="back" onclick="location.href='./home.html'" aria-label="Voltar ao menu">←</button><div class="title">CADASTRO DE ADMISSÃO</div></header>
-<iframe id="moduleFrame" class="webview" title="CADASTRO DE ADMISSÃO" src="about:blank" allow="clipboard-read; clipboard-write" loading="eager"></iframe>
-<script>
-// Cole abaixo a URL publicada do Google Apps Script para este módulo.
-const APPS_SCRIPT_URL = 'https://script.google.com/a/*/macros/s/AKfycbzvWBAXuAL6jrxmtO1Y86Rc2JKRpmzOq6t5iWZWdPcfGln2BnJlIS8wE1knSyXUZms/exec?page=cadastro';
-// Exemplo: const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/SEU_ID/exec?page=avisos';
-const frame=document.getElementById('moduleFrame');
-if(APPS_SCRIPT_URL.trim()) frame.src=APPS_SCRIPT_URL.trim();
-else frame.srcdoc='<div style="font:14px Arial;padding:24px;color:#475569"><h3 style="color:#0f172a">Endereço ainda não configurado</h3><p>Abra este arquivo e cole a URL do Google Apps Script na constante <b>APPS_SCRIPT_URL</b>.</p></div>';
-</script>
+<iframe
+    class="webview"
+    src="https://script.google.com/a/*/macros/s/AKfycbzvWBAXuAL6jrxmtO1Y86Rc2JKRpmzOq6t5iWZWdPcfGln2BnJlIS8wE1knSyXUZms/exec?page=cadastro"
+    allow="clipboard-read; clipboard-write"
+    loading="eager"
+></iframe>
 </body></html>
