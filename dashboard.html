@@ -1,28 +1,133 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+
+<meta
+    name="viewport"
+    content="width=device-width,
+             initial-scale=1,
+             maximum-scale=1,
+             viewport-fit=cover"
+>
+
 <meta name="theme-color" content="#0f172a">
-<link rel="manifest" href="./manifest.json">
-<title>DASHBOARD | Sistema Interno</title>
+
+<title> DASHBOARD| Sistema Interno</title>
+
 <style>
-*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;background:#f1f5f9}
-.header{height:58px;background:#0f172a;color:#fff;display:flex;align-items:center;padding:0 14px;gap:12px;position:relative;z-index:2}
-.back{border:0;background:#ffffff1f;color:#fff;width:42px;height:42px;border-radius:12px;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.title{font-size:18px;font-weight:700}
-.webview{width:100%;height:calc(100% - 58px);border:0;display:block;background:#fff}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f5f9;
+}
+
+body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* CABEÇALHO */
+
+.header {
+    height: 58px;
+    background: #0f172a;
+    color: white;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 14px;
+
+    gap: 12px;
+
+    position: relative;
+    z-index: 10;
+}
+
+.btn-voltar {
+
+    border: 0;
+
+    background: rgba(255,255,255,0.12);
+
+    color: white;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.titulo {
+
+    font-size: 18px;
+    font-weight: 700;
+
+}
+
+/* WEBVIEW */
+
+.webview {
+
+    width: 100%;
+    height: calc(100vh - 58px);
+
+    border: 0;
+
+    display: block;
+
+    background: white;
+}
+
 </style>
+
 </head>
+
 <body>
-<header class="header"><button class="back" onclick="location.href='./home.html'" aria-label="Voltar ao menu">←</button><div class="title">DASHBOARD</div></header>
-<iframe id="moduleFrame" class="webview" title="DASHBOARD" src="about:blank" allow="clipboard-read; clipboard-write" loading="eager"></iframe>
-<script>
-// Cole abaixo a URL publicada do Google Apps Script para este módulo.
-const APPS_SCRIPT_URL = 'https://script.google.com/a/*/macros/s/AKfycbzvWBAXuAL6jrxmtO1Y86Rc2JKRpmzOq6t5iWZWdPcfGln2BnJlIS8wE1knSyXUZms/exec?p=dashboard';
-// Exemplo: const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/SEU_ID/exec?page=avisos';
-const frame=document.getElementById('moduleFrame');
-if(APPS_SCRIPT_URL.trim()) frame.src=APPS_SCRIPT_URL.trim();
-else frame.srcdoc='<div style="font:14px Arial;padding:24px;color:#475569"><h3 style="color:#0f172a">Endereço ainda não configurado</h3><p>Abra este arquivo e cole a URL do Google Apps Script na constante <b>APPS_SCRIPT_URL</b>.</p></div>';
-</script>
-</body></html>
+
+<header class="header">
+
+    <button
+        class="btn-voltar"
+        onclick="location.href='./index.html'"
+        aria-label="Voltar"
+    >
+        ←
+    </button>
+
+    <div class="titulo">
+      DASHBOARD | Sistema Interno
+    </div>
+
+</header>
+
+<iframe
+    class="webview"
+    src="https://script.google.com/a/*/macros/s/AKfycbzvWBAXuAL6jrxmtO1Y86Rc2JKRpmzOq6t5iWZWdPcfGln2BnJlIS8wE1knSyXUZms/exec?page=dashboard"
+    allow="clipboard-read; clipboard-write"
+    loading="eager"
+></iframe>
+
+</body>
