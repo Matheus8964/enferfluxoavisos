@@ -1,133 +1,589 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width,
-             initial-scale=1,
-             maximum-scale=1,
-             viewport-fit=cover"
->
-
-<meta name="theme-color" content="#0f172a">
-
-<title> DASHBOARD| Sistema Interno</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard | MedService</title>
 <style>
+  * { box-sizing: border-box; }
 
-* {
-    box-sizing: border-box;
-}
+  :root {
+    --navy: #0f172a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --line: #e2e8f0;
+    --muted: #64748b;
+    --teal: #0d9488;
+  }
 
-html,
-body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f1f5f9;
-}
+  html, body { margin: 0; padding: 0; }
 
-body {
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
-}
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    -webkit-font-smoothing: antialiased;
+  }
 
-/* CABEÇALHO */
-
-.header {
-    height: 58px;
-    background: #0f172a;
-    color: white;
-
+  /* ---------- TOPBAR ---------- */
+  .topbar {
+    min-height: 58px;
+    background: var(--navy);
+    color: #fff;
     display: flex;
     align-items: center;
-
-    padding: 0 14px;
-
+    justify-content: space-between;
     gap: 12px;
-
-    position: relative;
+    padding: 8px 18px;
+    position: sticky;
+    top: 0;
     z-index: 10;
-}
+    flex-wrap: wrap;
+  }
 
-.btn-voltar {
+  .brand { display: flex; align-items: center; gap: 10px; }
 
-    border: 0;
+  .brand-dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: #14b8a6;
+    box-shadow: 0 0 0 4px rgba(20,184,166,.22);
+    flex-shrink: 0;
+  }
 
-    background: rgba(255,255,255,0.12);
+  .brand strong { display: block; font-size: 16px; line-height: 1.1; }
+  .brand small { display: block; font-size: 11px; color: #94a3b8; letter-spacing: .02em; }
 
-    color: white;
+  .nav { display: flex; gap: 4px; flex-wrap: wrap; }
 
-    width: 42px;
-    height: 42px;
+  .nav-link {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 10px;
+    transition: background .15s, color .15s;
+  }
 
-    border-radius: 12px;
+  .nav-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .nav-link.active { background: rgba(13,148,136,.28); color: #5eead4; }
 
-    font-size: 22px;
+  /* ---------- LAYOUT ---------- */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 32px; }
 
-    cursor: pointer;
-
+  .page-head {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
 
-}
+  .page-head h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  .muted { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 
-.titulo {
+  .btn {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15,23,42,.05);
+    transition: border-color .15s, transform .1s;
+  }
 
-    font-size: 18px;
+  .btn:hover { border-color: #cbd5e1; }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .6; cursor: default; }
+
+  /* ---------- KPIs ---------- */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04);
+  }
+
+  .kpi-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    font-size: 19px;
+    flex-shrink: 0;
+  }
+
+  .kpi-icon.blue  { background: #e0f2fe; }
+  .kpi-icon.teal  { background: #ccfbf1; }
+  .kpi-icon.amber { background: #fef3c7; }
+  .kpi-icon.slate { background: #e2e8f0; }
+
+  .kpi-value { font-size: 22px; font-weight: 800; line-height: 1; }
+  .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 3px; }
+  .kpi-hint  { font-size: 11px; color: #94a3b8; margin-top: 1px; }
+
+  /* ---------- GRID ---------- */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .col { display: flex; flex-direction: column; gap: 16px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.05);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .card-head h2 { margin: 0; font-size: 15px; }
+
+  .busca {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    width: 210px;
+    max-width: 100%;
+    outline: none;
+    background: #f8fafc;
+    color: var(--navy);
+  }
+
+  .busca:focus { border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgba(13,148,136,.12); }
+
+  /* ---------- FILTROS ---------- */
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+
+  .chip {
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    color: #475569;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+
+  .chip:hover { border-color: #cbd5e1; }
+  .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* ---------- TABELA ---------- */
+  .table-wrap { overflow-x: auto; }
+
+  table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 13px; }
+
+  th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  td { padding: 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+
+  .pac-cell { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+
+  .avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 11px;
     font-weight: 700;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
 
-}
+  .vazio { text-align: center; color: var(--muted); padding: 22px 10px; }
 
-/* WEBVIEW */
+  /* ---------- BADGES ---------- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
 
-.webview {
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .badge.em-sessao  { background: #ccfbf1; color: #0f766e; }
+  .badge.aguardando { background: #fef3c7; color: #b45309; }
+  .badge.concluida  { background: #dbeafe; color: #1d4ed8; }
 
-    width: 100%;
-    height: calc(100vh - 58px);
+  /* ---------- CADEIRAS ---------- */
+  .chairs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
 
-    border: 0;
+  .chair {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px;
+    background: #f8fafc;
+    min-width: 0;
+  }
 
-    display: block;
+  .chair-num {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 800;
+    font-size: 12px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
 
-    background: white;
-}
+  .chair-info { min-width: 0; }
+  .chair-info strong { display: block; font-size: 12px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chair-info small { display: block; font-size: 11px; color: var(--muted); }
 
+  .chair.occupied { background: #f0fdfa; border-color: #99f6e4; }
+  .chair.occupied .chair-num { background: var(--teal); color: #fff; }
+
+  /* ---------- AGENDA ---------- */
+  .agenda { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+  .agenda li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    background: #f8fafc;
+  }
+
+  .agenda-time { font-weight: 800; font-size: 12px; width: 42px; flex-shrink: 0; }
+
+  .agenda-info { flex: 1; min-width: 0; font-size: 12px; font-weight: 600; line-height: 1.3; }
+  .agenda-info small { display: block; color: var(--muted); font-weight: 500; font-size: 11px; }
+
+  /* ---------- FOOTER ---------- */
+  .foot { margin-top: 18px; text-align: center; font-size: 11px; color: #94a3b8; }
+
+  /* ---------- RESPONSIVO ---------- */
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 520px) {
+    .topbar { padding: 8px 12px; }
+    .wrap { padding: 14px 12px 24px; }
+    .brand strong { font-size: 15px; }
+    .nav-link { padding: 6px 8px; font-size: 12px; }
+    .page-head h1 { font-size: 19px; }
+    .kpis { gap: 8px; }
+    .kpi { padding: 11px; gap: 9px; }
+    .kpi-icon { width: 34px; height: 34px; font-size: 16px; }
+    .kpi-value { font-size: 19px; }
+  }
 </style>
-
 </head>
-
 <body>
 
-<header class="header">
+<?
+  var baseUrl = (typeof appUrl !== 'undefined' && appUrl) ? appUrl : '';
+?>
 
-    <button
-        class="btn-voltar"
-        onclick="location.href='./index.html'"
-        aria-label="Voltar"
-    >
-        ←
-    </button>
-
-    <div class="titulo">
-      DASHBOARD | Sistema Interno
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <div>
+      <strong>MedService</strong>
+      <small>Sistema de Diálise</small>
     </div>
+  </div>
 
+  <nav class="nav">
+    <a class="nav-link" href="<?= baseUrl ?>?page=index">Início</a>
+    <a class="nav-link" href="<?= baseUrl ?>?page=cadastro">Cadastro</a>
+    <a class="nav-link active" href="<?= baseUrl ?>?page=dashboard">Dashboard</a>
+  </nav>
 </header>
 
-<iframe
-    class="webview"
-    src="https://script.google.com/a/*/macros/s/AKfycbzvWBAXuAL6jrxmtO1Y86Rc2JKRpmzOq6t5iWZWdPcfGln2BnJlIS8wE1knSyXUZms/exec?page=dashboard"
-    allow="clipboard-read; clipboard-write"
-    loading="eager"
-></iframe>
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <h1>Painel de controle</h1>
+      <p id="dataHoje" class="muted"></p>
+    </div>
+    <button id="btnAtualizar" class="btn" type="button">↻ Atualizar</button>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid-2">
+    <article class="card">
+      <div class="card-head">
+        <h2>Pacientes do dia</h2>
+        <input id="busca" class="busca" type="search" placeholder="Buscar nome ou prontuário" autocomplete="off">
+      </div>
+
+      <div class="chips">
+        <button class="chip active" type="button" data-filtro="Todos">Todos</button>
+        <button class="chip" type="button" data-filtro="Em sessão">Em sessão</button>
+        <button class="chip" type="button" data-filtro="Aguardando">Aguardando</button>
+        <button class="chip" type="button" data-filtro="Concluída">Concluídas</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Paciente</th>
+              <th>Prontuário</th>
+              <th>Turno</th>
+              <th>Cadeira</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <div class="col">
+      <article class="card">
+        <div class="card-head">
+          <h2>Cadeiras</h2>
+          <span id="ocupacaoTxt" class="muted" style="margin:0"></span>
+        </div>
+        <div id="cadeiras" class="chairs"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Agenda de hoje</h2>
+        </div>
+        <ul id="agenda" class="agenda"></ul>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot">Dados de demonstração · MedService</footer>
+</main>
+
+<script>
+(function () {
+  var PACIENTES = [
+    { nome: 'Ana Beatriz Souza',      prontuario: '1042', turno: 'Manhã', cadeira: '03', status: 'Em sessão',  horario: '07:00' },
+    { nome: 'Carlos Eduardo Lima',    prontuario: '1087', turno: 'Manhã', cadeira: '01', status: 'Em sessão',  horario: '07:00' },
+    { nome: 'Maria das Graças Alves', prontuario: '1003', turno: 'Manhã', cadeira: '05', status: 'Em sessão',  horario: '07:30' },
+    { nome: 'João Pedro Martins',     prontuario: '1120', turno: 'Tarde', cadeira: '02', status: 'Aguardando', horario: '13:00' },
+    { nome: 'Rita de Cássia Nunes',   prontuario: '1055', turno: 'Tarde', cadeira: '04', status: 'Concluída',  horario: '13:00' },
+    { nome: 'Francisca Mendes Rocha', prontuario: '1074', turno: 'Tarde', cadeira: '06', status: 'Concluída',  horario: '13:30' },
+    { nome: 'José Antônio Pereira',   prontuario: '1090', turno: 'Noite', cadeira: '01', status: 'Aguardando', horario: '18:30' },
+    { nome: 'Paulo Henrique Castro',  prontuario: '1131', turno: 'Noite', cadeira: '02', status: 'Aguardando', horario: '18:30' }
+  ];
+
+  var CADEIRAS = ['01', '02', '03', '04', '05', '06'];
+
+  var STATUS_CLASS = {
+    'Em sessão': 'em-sessao',
+    'Aguardando': 'aguardando',
+    'Concluída': 'concluida'
+  };
+
+  var filtroAtual = 'Todos';
+  var buscaAtual = '';
+
+  function $(sel) { return document.querySelector(sel); }
+
+  function iniciais(nome) {
+    var partes = nome.trim().split(/\s+/);
+    var a = partes[0] ? partes[0].charAt(0) : '';
+    var b = partes.length > 1 ? partes[partes.length - 1].charAt(0) : '';
+    return (a + b).toUpperCase();
+  }
+
+  function normalizar(txt) {
+    return txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function badge(status) {
+    return '<span class="badge ' + (STATUS_CLASS[status] || '') + '">' + status + '</span>';
+  }
+
+  function renderKpis() {
+    var total = PACIENTES.length;
+    var emSessao = PACIENTES.filter(function (p) { return p.status === 'Em sessão'; }).length;
+    var aguardando = PACIENTES.filter(function (p) { return p.status === 'Aguardando'; }).length;
+    var concluidas = PACIENTES.filter(function (p) { return p.status === 'Concluída'; }).length;
+
+    var cards = [
+      { icone: '👥', cor: 'blue',  valor: total,      rotulo: 'Pacientes do dia', dica: 'agenda de hoje' },
+      { icone: '🩺', cor: 'teal',  valor: emSessao,   rotulo: 'Em sessão',        dica: 'em tratamento agora' },
+      { icone: '⏳', cor: 'amber', valor: aguardando, rotulo: 'Aguardando',      dica: 'aguardando cadeira' },
+      { icone: '✅', cor: 'slate', valor: concluidas, rotulo: 'Concluídas',      dica: 'sessões finalizadas' }
+    ];
+
+    $('#kpis').innerHTML = cards.map(function (c) {
+      return '<div class="kpi">' +
+        '<div class="kpi-icon ' + c.cor + '">' + c.icone + '</div>' +
+        '<div>' +
+          '<div class="kpi-value">' + c.valor + '</div>' +
+          '<div class="kpi-label">' + c.rotulo + '</div>' +
+          '<div class="kpi-hint">' + c.dica + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderCadeiras() {
+    var emSessao = PACIENTES.filter(function (p) { return p.status === 'Em sessão'; });
+    $('#ocupacaoTxt').textContent = emSessao.length + '/' + CADEIRAS.length + ' em uso';
+
+    $('#cadeiras').innerHTML = CADEIRAS.map(function (num) {
+      var pac = emSessao.filter(function (p) { return p.cadeira === num; })[0];
+      if (pac) {
+        return '<div class="chair occupied">' +
+          '<span class="chair-num">' + num + '</span>' +
+          '<div class="chair-info"><strong>' + pac.nome + '</strong><small>Em sessão</small></div>' +
+        '</div>';
+      }
+      return '<div class="chair free">' +
+        '<span class="chair-num">' + num + '</span>' +
+        '<div class="chair-info"><strong>Livre</strong><small>Disponível</small></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderAgenda() {
+    var ordenados = PACIENTES.slice().sort(function (a, b) {
+      return a.horario.localeCompare(b.horario);
+    });
+
+    $('#agenda').innerHTML = ordenados.map(function (p) {
+      return '<li>' +
+        '<span class="agenda-time">' + p.horario + '</span>' +
+        '<div class="agenda-info">' + p.nome + '<small>Cadeira ' + p.cadeira + ' · ' + p.turno + '</small></div>' +
+        badge(p.status) +
+      '</li>';
+    }).join('');
+  }
+
+  function renderTabela() {
+    var termo = normalizar(buscaAtual);
+    var filtrados = PACIENTES.filter(function (p) {
+      var okFiltro = filtroAtual === 'Todos' || p.status === filtroAtual;
+      var okBusca = !termo || normalizar(p.nome).indexOf(termo) !== -1 || p.prontuario.indexOf(termo) !== -1;
+      return okFiltro && okBusca;
+    });
+
+    var tbody = $('#corpoTabela');
+
+    if (!filtrados.length) {
+      tbody.innerHTML = '<tr><td colspan="5" class="vazio">Nenhum paciente encontrado.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtrados.map(function (p) {
+      return '<tr>' +
+        '<td><div class="pac-cell"><span class="avatar">' + iniciais(p.nome) + '</span>' + p.nome + '</div></td>' +
+        '<td>#' + p.prontuario + '</td>' +
+        '<td>' + p.turno + '</td>' +
+        '<td>Cadeira ' + p.cadeira + '</td>' +
+        '<td>' + badge(p.status) + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderData() {
+    var hoje = new Date();
+    var texto = hoje.toLocaleDateString('pt-BR', {
+      weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+    });
+    $('#dataHoje').textContent = texto.charAt(0).toUpperCase() + texto.slice(1);
+  }
+
+  function renderTudo() {
+    renderData();
+    renderKpis();
+    renderCadeiras();
+    renderAgenda();
+    renderTabela();
+  }
+
+  function iniciar() {
+    renderTudo();
+
+    $('#busca').addEventListener('input', function (ev) {
+      buscaAtual = ev.target.value;
+      renderTabela();
+    });
+
+    document.querySelectorAll('.chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        filtroAtual = chip.getAttribute('data-filtro');
+        renderTabela();
+      });
+    });
+
+    $('#btnAtualizar').addEventListener('click', function () {
+      var btn = this;
+      btn.disabled = true;
+      btn.textContent = 'Atualizando...';
+      setTimeout(function () {
+        renderTudo();
+        btn.disabled = false;
+        btn.textContent = '↻ Atualizar';
+      }, 350);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciar);
+  } else {
+    iniciar();
+  }
+})();
+</script>
 
 </body>
+</html>
